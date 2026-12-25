@@ -3,7 +3,6 @@
   "flux": [
     { "nom": "L'Équipe", "univers": "voile", "url": "https://dwh.lequipe.fr/api/edito/rss?path=/Voile/" },
     { "nom": "RMC Sport", "univers": "voile", "url": "https://rmcsport.bfmtv.com/rss/voile/" },
-    { "nom": "Le Télégramme", "univers": "voile", "url": "https://www.letelegramme.fr/voile/rss.xml" },
     { "nom": "franceinfo", "univers": "voile", "url": "https://www.francetvinfo.fr/sports/voile.rss" },
     { "nom": "Scuttlebutt Sailing News", "univers": "voile", "langue": "en", "url": "https://www.sailingscuttlebutt.com/feed/" },
     { "nom": "Golden Globe Race", "univers": "voile", "langue": "en", "url": "https://goldengloberace.com/feed/" },

@@ -29,11 +29,12 @@ export function lireFlux(xml, f) {
   }).filter(a => a.titre && /^https?:/.test(a.url) && a.date && +new Date(a.date) < maintenant + JOUR);
 }
 async function actus() {
-  const { flux } = await json(new URL('donnees/flux.json', ICI), { flux: [] }), vieux = (await json(`${avant}/actus.json`, { articles: [] })).articles;
+  const { flux } = await json(new URL('donnees/flux.json', ICI), { flux: [] }), vieux = [avant + '/actus.json', new URL('donnees/actus.json', ICI)]; // la collecte précédente, puis la copie livrée : un site qui refuse un passage ne perd pas ses articles
+  const garder = (await Promise.all(vieux.map(f => json(f, { articles: [] })))).flatMap(x => x.articles);
   const lus = await Promise.all(flux.map(async f => { try { const l = lireFlux(await prendre(f.url), f); if (!l.length) throw new Error('flux vide'); return { f, l }; } catch (e) { return { f, l: [], erreur: e.message }; } }));
   const vus = new Set(), cle = a => a.titre.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '').slice(0, 70);
   // Les nouveautés d'abord, puis les articles déjà collectés depuis moins de 60 jours.
-  const articles = [...lus.flatMap(x => x.l), ...vieux].filter(a => maintenant - new Date(a.date) < 60 * JOUR).sort((a, b) => new Date(b.date) - new Date(a.date)).filter(a => { const k = cle(a), u = a.url.split('?')[0]; if (vus.has(k) || vus.has(u)) return false; vus.add(k); vus.add(u); return true; });
+  const articles = [...lus.flatMap(x => x.l), ...garder].filter(a => maintenant - new Date(a.date) < 60 * JOUR).sort((a, b) => new Date(b.date) - new Date(a.date)).filter(a => { const k = cle(a), u = a.url.split('?')[0]; if (vus.has(k) || vus.has(u)) return false; vus.add(k); vus.add(u); return true; });
   const garde = ['voile', 'cyclisme', 'parapente'].flatMap(u => articles.filter(a => a.univers === u).slice(0, 140)).sort((a, b) => new Date(b.date) - new Date(a.date));
   for (const x of lus) console.log(x.erreur ? 'panne' : 'ok   ', x.f.nom, x.f.univers, x.erreur || x.l.length);
   if (!garde.length) { console.log('Aucun article : le fichier précédent est gardé.'); return; }
