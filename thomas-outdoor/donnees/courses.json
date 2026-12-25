@@ -1,0 +1,198 @@
+{
+  "verifie": "2026-12-25",
+  "courses": [
+    {
+      "id": "golden-globe-2026", "nom": "Golden Globe Race 2026", "court": "Golden Globe", "type": "Tour du monde en solitaire, à l'ancienne",
+      "depart": "2026-09-06", "finEstimee": "2027-06-30", "lieu": "Les Sables-d'Olonne", "arrivee": "Les Sables-d'Olonne",
+      "resume": "Tour du monde sans escale, seul, sur des bateaux de conception ancienne et sans électronique moderne : sextant, cartes papier et météo à la radio.",
+      "site": "https://goldengloberace.com/", "suivi": "https://goldengloberace.com/", "libelleSuivi": "Carte officielle sur goldengloberace.com",
+      "motsCles": ["golden globe", "ggr", "guillou"],
+      "wiki": [{ "t": "Golden Globe Race 2026", "l": "Édition 2026" }, { "t": "Golden Globe Race", "l": "La course" }],
+      "route": [[46.5,-1.8],[28.9,-13.8],[14.9,-25],[0,-27],[-25,-28],[-38,5],[-41,20],[-42,70],[-43,115],[-43.1,147.4],[-48,175],[-52,-140],[-55,-95],[-56.3,-67.3],[-45,-50],[-20,-30],[0,-28],[20,-38],[40,-25],[46.5,-1.8]],
+      "etapes": [["Les Sables-d'Olonne", 46.5, -1.8], ["Porte de Hobart", -43.1, 147.4], ["Cap Horn", -55.98, -67.27]],
+      "engages": [
+        { "nom": "Damien Guillou", "bateau": "Solarem", "pays": "France", "skipper": "damien-guillou" },
+        { "nom": "Ertan Beskardes", "pays": "Royaume-Uni" },
+        { "nom": "Henry Wootton", "pays": "Royaume-Uni" },
+        { "nom": "Daniel Pinsky" }, { "nom": "Étienne Messikommer" }
+      ],
+      "noteEngages": "Concurrents cités en tête de course au relevé de décembre. Seize marins avaient pris le départ.",
+      "faits": [
+        { "t": "Arrivée du leader estimée entre le 25 et le 28 mars 2027 par le fondateur de la course, au vu de son avarie d'étai.", "s": "Golden Globe Race, 24 décembre", "u": "https://goldengloberace.com/mcintyre-golden-globe-race-christmas-nothing-ordinary-about-that/" },
+        { "t": "Au 24 décembre, 147 milles séparent les quatre poursuivants de Damien Guillou à l'approche de la Tasmanie.", "s": "Golden Globe Race, 24 décembre", "u": "https://goldengloberace.com/mcintyre-golden-globe-race-christmas-nothing-ordinary-about-that/" },
+        { "t": "Henry Wootton n'a plus qu'une ration réduite : il lui manque un repas par jour jusqu'à l'arrivée.", "s": "Golden Globe Race, 24 décembre", "u": "https://goldengloberace.com/mcintyre-golden-globe-race-christmas-nothing-ordinary-about-that/" },
+        { "t": "L'alerte orange est levée pour Matt Woodside, blessé, qui rallie Durban à petite vitesse.", "s": "Golden Globe Race, 24 décembre", "u": "https://goldengloberace.com/mcintyre-golden-globe-race-christmas-nothing-ordinary-about-that/" }
+      ],
+      "releves": [
+        { "date": "2026-12-22", "leader": "Damien Guillou", "bateau": "Solarem", "parcouru": 15610, "restant": 11735, "second": "Ertan Beskardes", "ecart": 1960,
+          "texte": "Damien Guillou mène depuis la porte de Hobart, franchie le 10 décembre. Le bulletin du 22 décembre signale une avarie presque totale de son étai principal.",
+          "source": "Törnfinder, d'après le suivi officiel", "url": "https://www.toernfinder.de/en/sailing-magazine/golden-globe-race-2026-tracker/",
+          "source2": "Écart : Keelindex, 21 décembre", "url2": "https://keelindex.com/passages/golden-globe" }
+      ]
+    },
+    {
+      "id": "facon-class40-2026", "nom": "Tour du monde d'Anatole Facon", "court": "Record Class40", "type": "Record du tour du monde en solitaire, en Class40",
+      "depart": "2026-12-06", "finEstimee": "2027-04-22", "lieu": "Ouessant", "arrivee": "Ouessant",
+      "resume": "À 26 ans, Anatole Facon tente le tour du monde seul et sans escale à bord de Good Morning Socateb. Temps à battre : 137 jours et 20 heures, par Guo Chuan en 2013.",
+      "site": "https://www.campagne-goodmorning.com/", "suivi": "https://www.campagne-goodmorning.com/", "libelleSuivi": "Suivi officiel de la campagne Good Morning",
+      "motsCles": ["anatole facon", "good morning socateb"],
+      "wiki": [{ "t": "Class40", "l": "Les bateaux" }],
+      "route": [[48.46,-5.1],[25,-24],[0,-29],[-30,-25],[-42,18],[-46,70],[-48,130],[-54,-160],[-56.3,-67.3],[-35,-36],[0,-30],[35,-35],[48.46,-5.1]],
+      "etapes": [["Ouessant", 48.46, -5.1], ["Bonne-Espérance", -34.36, 18.47], ["Cap Horn", -55.98, -67.27]],
+      "engages": [{ "nom": "Anatole Facon", "bateau": "Good Morning Socateb", "pays": "France", "skipper": "anatole-facon" }],
+      "faits": [
+        { "t": "Au 25 décembre, il navigue au large du Brésil avec plus de 400 km d'avance sur le temps du record.", "s": "France 3 Bretagne", "u": "https://france3-regions.franceinfo.fr/bretagne/finistere/brest/c-est-assez-troublant-d-etre-seul-en-plein-tour-du-monde-a-la-voile-le-jeune-skipper-breton-anatole-facon-raconte-son-reveillon-de-noel-3471611.html" },
+        { "t": "Il vise moins de 120 jours, soit une arrivée avant le 5 avril 2027. Au-delà du 22 avril, le record ne sera pas battu.", "s": "Class40", "u": "https://www.class40.com/actualites/anatole-facon-la-soif-d-aventure" }
+      ],
+      "source": { "n": "Course au Large", "u": "https://www.courseaularge.com/carto-tour-du-monde-anatole-facon-class40.html" }
+    },
+    {
+      "id": "sydney-hobart-2026", "nom": "Rolex Sydney Hobart 2026", "court": "Sydney-Hobart", "type": "Course au large en équipage",
+      "depart": "2026-12-26T02:00:00Z", "finEstimee": "2026-12-31", "lieu": "Sydney", "arrivee": "Hobart", "distance": 628,
+      "resume": "La grande classique australienne du lendemain de Noël : 628 milles à travers le détroit de Bass, jusqu'à la rivière Derwent.",
+      "site": "https://www.rolexsydneyhobart.com/", "suivi": "https://www.rolexsydneyhobart.com/race/2026/tracker", "libelleSuivi": "Suivi officiel, positions toutes les 10 minutes",
+      "motsCles": ["sydney hobart", "sydney-hobart"],
+      "wiki": [{ "t": "Sydney-Hobart", "l": "La course" }],
+      "route": [[-33.85,151.28],[-37.5,150.4],[-40.5,148.9],[-43.2,148],[-42.88,147.33]],
+      "etapes": [["Sydney", -33.85, 151.28], ["Hobart", -42.88, 147.33]],
+      "faits": [
+        { "t": "Favoris pour la première place : Tribeca LOYAL (l'ancien Comanche) et InfoTrack (l'ancien LawConnect).", "s": "Freetips", "u": "https://www.freetips.com/news/sydney-to-hobart-2026-20261224-0018/" },
+        { "t": "Record à battre : 1 jour 9 h 15 min 24 s, établi par Comanche en 2017.", "s": "Törnfinder", "u": "https://www.toernfinder.de/en/sailing-magazine/sydney-hobart-2026-start-tracker/" }
+      ],
+      "source": { "n": "CYCA, organisateur", "u": "https://cyca.com.au/how-to-follow-rolex-sydney-hobart-yacht-race-2026/" }
+    },
+    {
+      "id": "the-ocean-race-2027", "nom": "The Ocean Race 2027", "court": "The Ocean Race", "type": "Tour du monde en équipage, avec escales",
+      "depart": "2027-01-17T13:00:00Z", "finEstimee": "2027-07-05", "lieu": "Alicante", "arrivee": "Amaala, mer Rouge", "distance": 34000,
+      "resume": "Le tour du monde en équipage, en IMOCA. La première étape, 14 000 milles d'Alicante à Auckland, est la plus longue de son histoire.",
+      "site": "https://www.theoceanrace.com/fr/round-the-world/2027", "suivi": "https://www.theoceanrace.com/fr/round-the-world/2027", "libelleSuivi": "Page officielle de la course, avec le suivi dès le départ",
+      "motsCles": ["ocean race", "malizia", "united by the ocean", "dmg mori"],
+      "wiki": [{ "t": "The Ocean Race 2027", "l": "Édition 2027" }, { "t": "The Ocean Race", "l": "La course" }],
+      "route": [[38.34,-0.48],[36,-5.6],[15,-26],[0,-28],[-30,-20],[-42,20],[-45,80],[-46,130],[-46,165],[-36.84,174.76],[-52,-150],[-56.2,-67.3],[-40,-52],[-26.9,-48.66],[-7,-33],[15,-55],[24,-81],[27.77,-82.63],[24.3,-82],[32,-60],[38.7,-9.42],[36,-5.6],[43.88,8.03],[37,12],[33,29],[31.25,32.3],[27.9,34.3],[26.7,36.2]],
+      "etapes": [["Alicante", 38.34, -0.48], ["Auckland", -36.84, 174.76], ["Itajaí", -26.9, -48.66], ["Saint-Pétersbourg, Floride", 27.77, -82.63], ["Cascais", 38.7, -9.42], ["Imperia", 43.88, 8.03], ["Égypte", 31.25, 32.3], ["Amaala", 26.7, 36.2]],
+      "manches": [
+        ["2027-01-17", "Alicante", "Auckland", "14 000 milles"], ["2027-03-14", "Auckland", "Itajaí", ""], ["2027-04-18", "Itajaí", "Saint-Pétersbourg (Floride)", ""],
+        ["2027-05-16", "Saint-Pétersbourg (Floride)", "Cascais", ""], ["2027-06-06", "Cascais", "Imperia", ""], ["2027-06-18", "Imperia", "Égypte", ""], ["2027-07-02", "Égypte, mer Rouge", "Amaala", "135 milles"]
+      ],
+      "engages": [
+        { "nom": "Boris Herrmann", "bateau": "Malizia 4 (Team Malizia)", "pays": "Allemagne", "skipper": "boris-herrmann" },
+        { "nom": "Paul Meilhat", "bateau": "United by the Ocean", "pays": "France", "skipper": "paul-meilhat" },
+        { "nom": "Kojiro Shiraishi", "bateau": "DMG Mori Global One", "pays": "Japon", "skipper": "kojiro-shiraishi" },
+        { "nom": "Oliver Heer", "bateau": "Embrace the Challenge", "pays": "Suisse", "skipper": "oliver-heer" }
+      ],
+      "source": { "n": "The Ocean Race", "u": "https://www.theoceanrace.com/en/news/16139_The-15th-edition-of-The-Ocean-Race-is-set-for-lift-off-in-January-2027" }
+    },
+    {
+      "id": "americas-cup-2027", "nom": "38e Coupe de l'America", "court": "Coupe de l'America", "type": "Régates en AC75",
+      "depart": "2027-07-10", "finEstimee": "2027-07-18", "lieu": "Naples", "arrivee": "Naples",
+      "resume": "La plus vieille compétition sportive du monde se court pour la première fois en Italie. Emirates Team New Zealand défend le trophée.",
+      "site": "https://www.americascup.com/", "suivi": "https://www.americascup.com/", "libelleSuivi": "Site officiel, courses et classements",
+      "motsCles": ["america's cup", "coupe de l'america", "ac75", "louis vuitton cup"],
+      "wiki": [{ "t": "Coupe de l'America 2027", "l": "Édition 2027" }, { "t": "Coupe de l'America", "l": "La compétition" }],
+      "route": [[40.82,14.23]], "etapes": [["Naples", 40.82, 14.23]],
+      "manches": [["2027-05-22", "Louis Vuitton Cup", "première régate préliminaire", "22 et 23 mai"], ["2027-06-16", "Louis Vuitton Cup", "sélections", "jusqu'au 4 juillet"], ["2027-07-10", "Match de la Coupe", "Naples", "jusqu'au 18 juillet"]],
+      "source": { "n": "America's Cup", "u": "https://www.americascup.com/38th-americascup" }
+    },
+    {
+      "id": "fastnet-2027", "nom": "Rolex Fastnet Race 2027", "court": "Fastnet", "type": "Course au large en équipage",
+      "depart": "2027-07-24", "finEstimee": "2027-07-30", "lieu": "Cowes", "arrivee": "Cherbourg-en-Cotentin", "distance": 695,
+      "resume": "De Cowes au phare du Fastnet, au sud de l'Irlande, puis retour vers Cherbourg. Une des plus grandes flottes du monde.",
+      "site": "https://www.rolexfastnetrace.com/", "suivi": "https://www.rolexfastnetrace.com/", "libelleSuivi": "Site officiel de la course",
+      "motsCles": ["fastnet"],
+      "wiki": [{ "t": "Fastnet Race", "l": "La course" }],
+      "route": [[50.76,-1.3],[50.55,-2.5],[49.95,-5.2],[51.39,-9.6],[49.8,-6.4],[49.75,-3],[49.65,-1.62]],
+      "etapes": [["Cowes", 50.76, -1.3], ["Fastnet", 51.39, -9.6], ["Cherbourg", 49.65, -1.62]],
+      "source": { "n": "Figaro Nautisme", "u": "https://figaronautisme.meteoconsult.fr/actus-nautisme-courses/2026-09-25/92635-rolex-fastnet-race-2027-cherbourg-se-prepare-au-retour-de-la-plus-grande-course-au-large-du-monde" }
+    },
+    {
+      "id": "mini-transat-2027", "nom": "Mini Transat 2027", "court": "Mini Transat", "type": "Transatlantique en solitaire, bateaux de 6,50 m",
+      "depart": "2027-09-12", "finEstimee": "2027-11-15", "lieu": "La Rochelle", "arrivee": "Salvador de Bahia", "distance": 4050,
+      "resume": "L'Atlantique, seul, sur 6,50 mètres. Pour ses 50 ans, la course revient à La Rochelle et met le cap sur le Brésil, avec une escale à Las Palmas.",
+      "site": "https://www.minitransat.fr/", "suivi": "https://www.minitransat.fr/", "libelleSuivi": "Site officiel de la course",
+      "motsCles": ["mini transat", "mini-transat", "mini 6.50"],
+      "wiki": [{ "t": "Mini Transat 2027", "l": "Édition 2027" }, { "t": "Mini Transat", "l": "La course" }],
+      "route": [[46.15,-1.25],[43.8,-9.5],[35,-12],[28.13,-15.43],[15,-26],[0,-30],[-12.97,-38.5]],
+      "etapes": [["La Rochelle", 46.15, -1.25], ["Las Palmas", 28.13, -15.43], ["Salvador de Bahia", -12.97, -38.5]],
+      "source": { "n": "Bateaux.com", "u": "https://www.bateaux.com/article/52263/la-mini-transat-revient-a-la-rochelle-pour-ses-50-ans-un-retour-aux-sources" }
+    },
+    {
+      "id": "transat-cafe-lor-2027", "nom": "Transat Café L'Or 2027", "court": "Transat Café L'Or", "type": "Transatlantique en double",
+      "depart": "2027-10-31", "finEstimee": "2027-11-25", "lieu": "Le Havre", "arrivee": "Fort-de-France",
+      "resume": "La route du café, à deux, du Havre à la Martinique. C'est le nouveau nom de la Transat Jacques Vabre : une seule et même course.",
+      "ancienNom": "Transat Jacques Vabre",
+      "site": "https://www.transatcafelor.org/", "suivi": "https://www.transatcafelor.org/", "libelleSuivi": "Site officiel de la course",
+      "motsCles": ["café l'or", "cafe l'or", "jacques vabre", "transat café"],
+      "wiki": [{ "t": "Transat Café L'Or 2027", "l": "Édition 2027" }, { "t": "Transat Jacques-Vabre", "l": "La course" }],
+      "route": [[49.49,0.1],[49.3,-4.5],[44,-11],[30,-20],[16,-35],[14.6,-61.07]],
+      "etapes": [["Le Havre", 49.49, 0.1], ["Fort-de-France", 14.6, -61.07]],
+      "source": { "n": "Transat Café L'Or", "u": "https://www.transatcafelor.org/article/depart-le-31-octobre-2027" }
+    },
+    {
+      "id": "arkea-ultim-2028", "nom": "Arkéa Ultim Challenge 2028", "court": "Arkéa Ultim", "type": "Tour du monde en solitaire, trimarans géants",
+      "depart": "2028-01-08", "departAConfirmer": true, "finEstimee": "2028-03-31", "lieu": "Brest", "arrivee": "Brest",
+      "resume": "Le tour du monde en solitaire des maxi-trimarans, par les trois caps. Départ en janvier 2028, le samedi 8 étant la date la plus probable.",
+      "site": "https://www.arkeaultimchallengebrest.com/", "suivi": "https://www.arkeaultimchallengebrest.com/", "libelleSuivi": "Site officiel de la course",
+      "motsCles": ["arkéa ultim", "arkea ultim", "ultim challenge"],
+      "wiki": [{ "t": "Arkéa Ultim Challenge", "l": "La course" }],
+      "route": [[48.38,-4.49],[28,-20],[0,-28],[-30,-25],[-42,18],[-46,80],[-47,130],[-52,-160],[-56.3,-67.3],[-35,-40],[0,-30],[35,-35],[48.38,-4.49]],
+      "etapes": [["Brest", 48.38, -4.49], ["Bonne-Espérance", -34.36, 18.47], ["Cap Leeuwin", -34.37, 115.14], ["Cap Horn", -55.98, -67.27]],
+      "source": { "n": "Ville de Brest", "u": "https://brest.fr/actualites/arkea-ultim-challenge-brest-janvier-2028-en-point-de-mire" }
+    },
+    {
+      "id": "vendee-globe-2028", "nom": "Vendée Globe 2028", "court": "Vendée Globe", "type": "Tour du monde en solitaire, sans escale, sans assistance",
+      "depart": "2028-11-12T12:02:00Z", "finEstimee": "2029-03-15", "lieu": "Les Sables-d'Olonne", "arrivee": "Les Sables-d'Olonne", "distance": 24300,
+      "resume": "L'Everest des mers. La 11e édition partira le 12 novembre 2028 à 13 h 02, avec 40 bateaux au maximum.",
+      "site": "https://www.vendeeglobe.org/", "suivi": "https://www.vendeeglobe.org/tracker", "libelleSuivi": "Cartographie officielle",
+      "relecture": "donnees/vendee-2024.json", "collecte": { "type": "vendee", "source": "Vendée Globe, classement officiel" },
+      "motsCles": ["vendée globe", "vendee globe"],
+      "wiki": [{ "t": "Vendée Globe 2024-2025", "l": "Édition 2024-2025" }, { "t": "Vendée Globe 2028-2029", "l": "Édition 2028" }, { "t": "Vendée Globe", "l": "La course" }],
+      "route": [[46.5,-1.8],[43,-11],[15,-27],[0,-29],[-30,-25],[-42,15],[-46,70],[-47,115],[-52,170],[-54,-130],[-56.3,-67.3],[-35,-38],[0,-30],[35,-33],[46.5,-1.8]],
+      "etapes": [["Les Sables-d'Olonne", 46.5, -1.8], ["Bonne-Espérance", -34.36, 18.47], ["Cap Leeuwin", -34.37, 115.14], ["Cap Horn", -55.98, -67.27]],
+      "resultats": {
+        "titre": "Vendée Globe 2024-2025", "lignes": [
+          ["1", "Charlie Dalin", "Macif Santé Prévoyance", "64 j 19 h 22 min 49 s"],
+          ["2", "Yoann Richomme", "Paprec Arkéa", "65 j 18 h 10 min 02 s"],
+          ["3", "Sébastien Simon", "Groupe Dubreuil", "67 j 12 h 25 min 37 s"],
+          ["4", "Jérémie Beyou", "Charal", "74 j 12 h 56 min 54 s"],
+          ["5", "Paul Meilhat", "Biotherm", "74 j 22 h 38 min 15 s"],
+          ["6", "Nicolas Lunven", "Holcim - PRB", "75 j 07 h 49 min 41 s"],
+          ["7", "Thomas Ruyant", "Vulnerable", "75 j 16 h 47 min 27 s"],
+          ["8", "Justine Mettraux", "Teamwork - Team Snef", "76 j 01 h 36 min 52 s"],
+          ["9", "Sam Goodchild", "Vulnerable", "76 j 02 h 01 min 45 s"],
+          ["10", "Benjamin Dutreux", "Guyot Environnement - Water Family", "77 j 03 h 39 min 24 s"],
+          ["11", "Clarisse Crémer", "L'Occitane en Provence", "77 j 15 h 34 min 28 s"],
+          ["12", "Boris Herrmann", "Malizia - Seaexplorer", "80 j 10 h 16 min 41 s"]
+        ], "note": "Les douze premiers. 32 bateaux classés sur 40 au départ.", "source": { "n": "Vendée Globe, classement officiel", "u": "https://www.vendeeglobe.org/classement" }
+      },
+      "source": { "n": "Département de la Vendée", "u": "https://www.vendee.fr/actualite/vendee-globe-2028-date-de-depart-nouveautes-qualifications-pour-tout-savoir-sur-la-11e-edition" }
+    },
+    {
+      "id": "route-du-rhum-2026", "nom": "Route du Rhum 2026", "court": "Route du Rhum", "type": "Transatlantique en solitaire",
+      "depart": "2026-11-01", "finEstimee": "2026-12-03", "lieu": "Saint-Malo", "arrivee": "Pointe-à-Pitre", "distance": 3542,
+      "resume": "De Saint-Malo à la Guadeloupe, seul. Tom Laperche a battu le record de l'épreuve, devant Thomas Coville.",
+      "site": "https://www.routedurhum.com/", "suivi": "https://www.routedurhum.com/classement?classe=ultim", "libelleSuivi": "Classements officiels",
+      "motsCles": ["route du rhum"],
+      "wiki": [{ "t": "Route du Rhum 2026", "l": "Édition 2026" }, { "t": "Route du Rhum", "l": "La course" }],
+      "route": [[48.65,-2],[48.7,-5.5],[42,-15],[30,-32],[20,-50],[16.24,-61.53]],
+      "etapes": [["Saint-Malo", 48.65, -2], ["Pointe-à-Pitre", 16.24, -61.53]],
+      "resultats": {
+        "titre": "Vainqueurs par classe", "lignes": [
+          ["Ultim", "Tom Laperche", "SVR-Lazartigue", "Record de l'épreuve"], ["", "Thomas Coville", "Sodebo", "2e, à 15 h 12 min 25 s"], ["", "Louis Burton", "", "3e"],
+          ["IMOCA", "Corentin Horeau", "MACSF", "9 j 17 h 12 min"], ["", "Boris Herrmann", "", "2e, à 26 h 56 min"], ["", "Élodie Bonafous", "", "3e, à 31 h 43 min"],
+          ["Ocean Fifty", "Basile Bourgnon", "Edenred", "9 j 17 h 10 min 23 s"], ["Class40", "Achille Nebout", "", "27 minutes d'avance"], ["Vintage Multi", "Damien Seguin", "Arkéa", ""], ["Vintage Mono", "Kieran Le Borgne", "", ""]
+        ], "source": { "n": "Outre-mer La 1ère, Route du Rhum", "u": "https://la1ere.franceinfo.fr/martinique/route-du-rhum-2026-tom-laperche-vainqueur-thomas-coville-et-louis-burton-completent-le-podium-1755843.html" }
+      }
+    },
+    {
+      "id": "jules-verne", "nom": "Trophée Jules Verne", "court": "Jules Verne", "type": "Record du tour du monde en équipage",
+      "depart": null, "lieu": "Ouessant", "arrivee": "Ouessant", "record": true,
+      "resume": "Le record absolu du tour du monde à la voile. Thomas Coville et l'équipage de Sodebo le détiennent depuis le 25 janvier 2026.",
+      "site": "https://tropheejulesverne.org/", "suivi": "https://tropheejulesverne.org/", "libelleSuivi": "Site officiel du trophée",
+      "motsCles": ["jules verne", "jules-verne"],
+      "wiki": [{ "t": "Trophée Jules-Verne", "l": "Le trophée" }],
+      "route": [[48.46,-5.1],[25,-24],[0,-29],[-30,-25],[-42,18],[-48,70],[-50,130],[-54,-160],[-56.3,-67.3],[-35,-36],[0,-30],[35,-35],[48.46,-5.1]],
+      "etapes": [["Ouessant", 48.46, -5.1], ["Cap Horn", -55.98, -67.27]],
+      "resultats": { "titre": "Record à battre", "lignes": [["Record", "Thomas Coville et 6 équipiers", "Sodebo Ultim 3", "40 j 10 h 45 min 50 s"]], "source": { "n": "Sodebo", "u": "https://www.sodebo.com/sponsoring/actualites/trophee-jules-verne" } }
+    }
+  ]
+}

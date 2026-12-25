@@ -1,0 +1,18 @@
+{
+  "commentaire": "Ajoute ici un flux RSS ou Atom : la collecte le prendra en compte au passage suivant, sans toucher au code.",
+  "flux": [
+    { "nom": "L'Équipe", "univers": "voile", "url": "https://dwh.lequipe.fr/api/edito/rss?path=/Voile/" },
+    { "nom": "RMC Sport", "univers": "voile", "url": "https://rmcsport.bfmtv.com/rss/voile/" },
+    { "nom": "Le Télégramme", "univers": "voile", "url": "https://www.letelegramme.fr/voile/rss.xml" },
+    { "nom": "franceinfo", "univers": "voile", "url": "https://www.francetvinfo.fr/sports/voile.rss" },
+    { "nom": "Scuttlebutt Sailing News", "univers": "voile", "langue": "en", "url": "https://www.sailingscuttlebutt.com/feed/" },
+    { "nom": "Golden Globe Race", "univers": "voile", "langue": "en", "url": "https://goldengloberace.com/feed/" },
+    { "nom": "L'Équipe", "univers": "cyclisme", "url": "https://dwh.lequipe.fr/api/edito/rss?path=/Cyclisme-sur-route/" },
+    { "nom": "RMC Sport", "univers": "cyclisme", "url": "https://rmcsport.bfmtv.com/rss/cyclisme/" },
+    { "nom": "franceinfo", "univers": "cyclisme", "url": "https://www.francetvinfo.fr/sports/cyclisme.rss" },
+    { "nom": "Vélo 101", "univers": "cyclisme", "url": "https://www.velo101.com/feed/" },
+    { "nom": "Rock the Outdoor", "univers": "parapente", "url": "https://paragliding.rocktheoutdoor.com/feed/" },
+    { "nom": "FFVL", "univers": "parapente", "url": "https://federation.ffvl.fr/rss.xml" },
+    { "nom": "Cross Country Magazine", "univers": "parapente", "langue": "en", "url": "https://xcmag.com/feed/" }
+  ]
+}

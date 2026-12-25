@@ -1,0 +1,5 @@
+{
+  "commentaire": "collecte : adresse complète du dossier de données collectées. Laisser null pour la déduire de l'adresse GitHub Pages.",
+  "collecte": null,
+  "branche": "thomas-donnees"
+}

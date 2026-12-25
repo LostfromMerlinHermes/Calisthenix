@@ -1,0 +1,42 @@
+# Collecte pour l'application THOMAS Outdoor (dossier thomas-outdoor/).
+# Lit les flux RSS listés dans thomas-outdoor/donnees/flux.json et les positions officielles publiées,
+# puis dépose le résultat dans la branche thomas-donnees, réécrite à chaque passage. La branche main n'est jamais modifiée.
+name: THOMAS Outdoor, collecte
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['thomas-outdoor/donnees/flux.json', 'thomas-outdoor/donnees/courses.json', 'thomas-outdoor/outils/**', '.github/workflows/thomas-outdoor.yml']
+permissions:
+  contents: write
+concurrency:
+  group: thomas-outdoor
+  cancel-in-progress: false
+jobs:
+  collecte:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Reprendre la collecte précédente
+        run: |
+          mkdir -p "$RUNNER_TEMP/donnees"
+          if git fetch --depth=1 origin thomas-donnees; then git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/donnees"; fi
+      - name: Collecter
+        run: node thomas-outdoor/outils/collecte.mjs "$RUNNER_TEMP/donnees"
+      - name: Déposer dans la branche thomas-donnees
+        env:
+          JETON: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/donnees"
+          git init -q -b thomas-donnees
+          git add -A
+          if git diff --cached --quiet; then echo "Rien à déposer"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Collecte du $(date -u '+%Y-%m-%d %H:%M') UTC"
+          git push -q --force "https://x-access-token:${JETON}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/thomas-donnees
