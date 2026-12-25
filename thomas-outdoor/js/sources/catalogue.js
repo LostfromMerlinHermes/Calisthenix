@@ -48,7 +48,8 @@ export async function agenda() {
 
 /** Positions réelles : fichier livré (relecture d'une édition passée) ou déposé par la collecte (course en direct). */
 export async function positions(course) {
-  const adr = await adresseCollecte();
+  // Seules les courses collectées et en mer ont un fichier de positions : inutile de le demander pour les autres.
+  const adr = course.collecte && etatDe(course) === 'encours' ? await adresseCollecte() : null;
   if (adr) try {
     const r = await charger(`${adr}positions/${course.id}.json`, { duree: 10 * 6e4, source: 'Positions officielles collectées' });
     if (r.donnees?.bateaux?.length) return { ...r.donnees, recu: r.recu, perime: r.perime, direct: true };
