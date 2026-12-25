@@ -1,6 +1,6 @@
 // Fonctionnement hors connexion et notifications en arrière-plan.
-const VERSION = 'thomas-outdoor-2';
-const COQUILLE = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'polices/archivo-latin-wdth-normal.woff2',
+const VERSION = 'thomas-outdoor-3';
+const COQUILLE = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/telephone.css', 'polices/archivo-latin-wdth-normal.woff2',
   'lib/leaflet.js', 'lib/leaflet.css', 'lib/d3-array.min.js', 'lib/d3-geo.min.js', 'lib/topojson-client.min.js', 'lib/land-110m.json', 'lib/land-50m.json',
   'js/app.js', 'js/util.js', 'js/reseau.js', 'js/reglages.js', 'js/composants.js', 'js/graphiques.js', 'js/cartes.js', 'js/alertes.js', 'js/assistant.js',
   'js/sources/catalogue.js', 'js/sources/meteo.js', 'js/sources/wiki.js', 'js/sources/actus.js', 'js/sources/sites.js',

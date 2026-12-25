@@ -1,7 +1,7 @@
 // Module cyclisme : compétitions, étapes, classements, coureurs, lecture de traces GPX.
 import { $, $$, html, rebours, jourAn, jourCourt, plage, versDate, jourRelatif, nombre, distanceKm, cleJour, slug, JOUR } from '../util.js';
 import { P, noterSuivi } from '../reglages.js';
-import { icone, boutonFavori, provenance, chargement, vide, panne, lienSortant, portrait, chargerPortraits, lecteurWiki, message, chiffre } from '../composants.js';
+import { icone, boutonFavori, provenance, chargement, vide, panne, lienSortant, portrait, chargerPortraits, lecteurWiki, message, chiffre, volets } from '../composants.js';
 import { catalogue, etatDe, parDate } from '../sources/catalogue.js';
 import { filtrer } from '../sources/actus.js';
 import { blocActus, fichePersonne, formRecherche, brancherRecherche } from './voile.js';
@@ -16,13 +16,14 @@ export async function velo(zone, [sous, id]) {
   if (sous === 'coureurs') return vueCoureurs(zone);
   if (sous === 'trace') return vueTrace(zone);
   const cat = await catalogue(), g = e => cat.epreuves.filter(c => etatDe(c) === e).sort(parDate), live = g('encours'), uci = cat.classementUCI.lignes.map(i => cat.coureurs.find(c => c.id === i)).filter(Boolean);
-  const ligne = c => { const e = etatDe(c), rb = rebours(c.debut); return html`<li><a href="#/velo/epreuve/${c.id}"><span class="c-quand">${e === 'avenir' ? html`<b>${rb.gros}</b> ${rb.unite}` : e === 'encours' ? html`<b class="vif">En cours</b>` : html`<b>Terminé</b>`}</span><span class="c-nom"><b>${c.nom}</b><small>${c.genre}${c.ancienNom ? `, ex-${c.ancienNom}` : ''}</small></span><span class="c-det">${plage(c.debut, c.fin)}<small>${c.pays}</small></span></a>${boutonFavori('epreuve', c.id, c.nom)}</li>`; };
-  zone.innerHTML = html`<header class="entete"><h1>Cyclisme</h1><p>Les grands tours, les monuments et les Mondiaux, avec les classements lus le jour même.</p>${nav('c')}</header>
-    ${live.length ? html`<section><h2>En ce moment</h2><ul class="courses">${live.map(ligne)}</ul></section>` : ''}
-    <section class="deux-tiers"><div><h2>À venir</h2><ul class="courses serre">${g('avenir').map(ligne)}</ul>${provenance({ nom: cat.sourceCalendrier.n, url: cat.sourceCalendrier.u, date: cat.verifie, verbe: 'vérifié' })}</div>
-    <div><h2>${cat.classementUCI.titre}</h2><ol class="uci">${uci.map((c, i) => html`<li><a href="#/velo/coureur/${c.id}"><em>${i + 1}</em>${portrait(c.nom, null, 40)}<span><b>${c.nom}</b><small>${c.equipe || ''}</small></span></a></li>`)}</ol>${provenance({ nom: cat.classementUCI.source.n, url: cat.classementUCI.source.u })}</div></section>
-    ${g('termine').length ? html`<section><h2>Terminées</h2><ul class="courses">${g('termine').reverse().map(ligne)}</ul></section>` : ''}
-    <section><h2>Actualités</h2><div id="v-actus">${chargement()}</div></section>`;
+  const ligne = c => { const e = etatDe(c), rb = rebours(c.debut); return html`<li><a href="#/velo/epreuve/${c.id}"><span class="c-quand">${e === 'avenir' ? html`<b>${rb.gros}</b> ${rb.unite}` : e === 'encours' ? html`<b class="vif">En cours</b>` : html`<b class="mot">Fini</b>`}</span><span class="c-nom"><b>${c.nom}</b><small>${c.genre}${c.ancienNom ? `, ex-${c.ancienNom}` : ''}</small></span><span class="c-det">${plage(c.debut, c.fin)}<small>${c.pays}</small></span></a>${boutonFavori('epreuve', c.id, c.nom)}</li>`; };
+  zone.innerHTML = html`<header class="entete"><h1>Cyclisme</h1><p>Les grands tours, les monuments et les Mondiaux, avec les classements lus le jour même.</p>${nav('c')}</header>${volets(zone, [[1, 'Courses'], [2, 'Classement'], [3, 'Actus'], ['#/velo/coureurs', 'Coureurs']])}
+    ${live.length ? html`<section data-v="1"><h2>En ce moment</h2><ul class="courses">${live.map(ligne)}</ul></section>` : ''}
+    <section class="deux-tiers"><div data-v="1"><h2>À venir</h2><ul class="courses serre">${g('avenir').map(ligne)}</ul>${provenance({ nom: cat.sourceCalendrier.n, url: cat.sourceCalendrier.u, date: cat.verifie, verbe: 'vérifié' })}</div>
+    <div data-v="2"><h2>${cat.classementUCI.titre}</h2><ol class="uci">${uci.map((c, i) => html`<li><a href="#/velo/coureur/${c.id}"><em>${i + 1}</em>${portrait(c.nom, null, 40)}<span><b>${c.nom}</b><small>${c.equipe || ''}</small></span></a></li>`)}</ol>${provenance({ nom: cat.classementUCI.source.n, url: cat.classementUCI.source.u })}</div></section>
+    ${g('termine').length ? html`<section data-v="1"><h2>Terminées</h2><ul class="courses">${g('termine').reverse().map(ligne)}</ul></section>` : ''}
+    <p class="tel-seul" data-v="1"><a class="bt discret" href="#/velo/trace">${icone('montagne', 18)} Lire une trace GPX</a></p>
+    <section data-v="3"><h2>Actualités</h2><div id="v-actus">${chargement()}</div></section>`;
   chargerPortraits(zone, uci); blocActus($('#v-actus', zone), a => a.univers === 'cyclisme');
 }
 
@@ -34,12 +35,13 @@ async function vueEpreuve(zone, id) {
   zone.innerHTML = html`<a class="retour" href="#/velo">${icone('retour', 18)} Cyclisme</a>
     <header class="entete course"><div><h1>${c.nom} ${c.debut.slice(0, 4)}</h1><p class="type">${c.genre}, ${c.pays}${c.ancienNom ? `. Anciennement ${c.ancienNom}` : ''}</p></div>${boutonFavori('epreuve', c.id, c.nom)}</header>
     <div class="etat-course ${e}"><div>${e === 'avenir' ? html`<p class="gros">${rb.gros} <small>${rb.unite}</small></p>` : e === 'encours' ? html`<p class="gros">${auj ? `Étape ${auj[0]}` : 'En cours'}</p>` : html`<p class="gros">Terminé</p>`}<p>${plage(c.debut, c.fin).replace(/^./, x => x.toUpperCase())}${c.finAConfirmer ? ' (fin à confirmer)' : ''}</p></div><div class="etat-act">${lienSortant(c.site, 'Site officiel', 'bt clair')}${e === 'avenir' ? html`<button class="bt contour" id="agenda">${icone('calendrier', 18)} Ajouter à mon agenda</button>` : ''}</div></div>
-    ${c.resume ? html`<p class="chapeau">${c.resume}</p>` : ''}
-    ${pd ? html`<section><h2>Édition ${pd.annee}</h2><ol class="podium">${pd.noms.map((n, i) => { const g = cat.coureurs.find(x => x.nom === n); return html`<li>${g ? html`<a href="#/velo/coureur/${g.id}">${portrait(n, null, 72)}<b>${n}</b></a>` : html`${portrait(n, null, 72)}<b>${n}</b>`}<small>${i ? `${i + 1}e` : 'Vainqueur'}${pd.temps ? `, ${pd.temps[i]}` : ''}</small></li>`; })}</ol>${pd.maillots ? html`<p>${pd.maillots.map(m => html`<b>${m[0]}</b> : ${m[1]}. `)}${pd.derniere || ''}</p>` : ''}${provenance({ nom: pd.s, url: pd.u })}</section>` : ''}
-    ${c.etapes ? html`<section><h2>Parcours</h2><div id="carte" class="carte"></div><p class="prov"><span>Les traits relient départ et arrivée en ligne droite. Le tracé exact et les profils officiels sont sur <a href="${c.parcours || c.site}" target="_blank" rel="noopener">le site de l'épreuve</a>.</span></p>
+    ${volets(zone, [[1, 'Résumé'], c.etapes && [2, 'Parcours'], [3, 'Classement'], [4, 'Actus']])}
+    ${c.resume ? html`<p class="chapeau" data-v="1">${c.resume}</p>` : ''}
+    ${pd ? html`<section data-v="1"><h2>Édition ${pd.annee}</h2><ol class="podium">${pd.noms.map((n, i) => { const g = cat.coureurs.find(x => x.nom === n); return html`<li>${g ? html`<a href="#/velo/coureur/${g.id}">${portrait(n, null, 72)}<b>${n}</b></a>` : html`${portrait(n, null, 72)}<b>${n}</b>`}<small>${i ? `${i + 1}e` : 'Vainqueur'}${pd.temps ? `, ${pd.temps[i]}` : ''}</small></li>`; })}</ol>${pd.maillots ? html`<p>${pd.maillots.map(m => html`<b>${m[0]}</b> : ${m[1]}. `)}${pd.derniere || ''}</p>` : ''}${provenance({ nom: pd.s, url: pd.u })}</section>` : ''}
+    ${c.etapes ? html`<section data-v="2"><h2>Parcours</h2><div id="carte" class="carte"></div><p class="prov"><span>Les traits relient départ et arrivée en ligne droite. Le tracé exact et les profils officiels sont sur <a href="${c.parcours || c.site}" target="_blank" rel="noopener">le site de l'épreuve</a>.</span></p>
       <div class="defile"><table class="etapes"><thead><tr><th>Étape</th><th>Date</th><th>Parcours</th><th>Distance</th><th>Profil</th><th>Dénivelé</th></tr></thead><tbody>${c.etapes.map(s => html`<tr class="${s[1] === cleJour(Date.now()) ? 'auj' : ''}" data-etape="${s[0]}" tabindex="0"><td><b>${s[0]}</b></td><td>${jourCourt(s[1])}</td><td>${s[2] === s[3] ? `${s[2]}, boucle` : `${s[2]} vers ${s[3]}`}</td><td>${s[4]} km</td><td>${s[5] ? html`<span class="prf ${slug(s[5])}">${s[5]}</span>` : ''}</td><td>${s[6] ? `${nombre(s[6])} m` : ''}</td></tr>`)}</tbody></table></div>${provenance({ nom: c.sourceEtapes.n, url: c.sourceEtapes.u, date: cat.verifie, verbe: 'vérifié', note: 'Les cases vides ne sont pas encore confirmées par deux sources' })}</section>` : ''}
-    <section><h2>Classements, étapes et équipes</h2><div id="wiki"></div></section>
-    <section><h2>Actualités</h2><div id="c-actus">${chargement()}</div></section>`;
+    <section data-v="3"><h2>Classements</h2><div id="wiki"></div></section>
+    <section data-v="4"><h2>Actualités</h2><div id="c-actus">${chargement()}</div></section>`;
   $('#agenda', zone)?.addEventListener('click', () => { telechargerAgenda(c.etapes ? c.etapes.map(s => ({ id: `${c.id}-${s[0]}`, nom: `${c.nom}, étape ${s[0]}`, debut: s[1], detail: `${s[2]} vers ${s[3]}, ${s[4]} km` })) : [{ id: c.id, nom: c.nom, debut: c.debut, fin: c.fin, detail: c.pays }], c.id); message(c.etapes ? 'Toutes les étapes sont prêtes pour ton agenda' : 'Rappel prêt : ouvre le fichier pour l\'ajouter'); });
   chargerPortraits(zone, cat.coureurs.filter(x => pd?.noms.includes(x.nom)));
   lecteurWiki($('#wiki', zone), c.wiki, [/classement general/, /^classements? ?(final|finaux)?/, /^resultat/, /^(etapes|parcours)/, /point/, /montagne|grimpeur/, /jeune/, /equipes?|participants|partants/, /favori/, /deroulement|recit/, /palmares/, /^presentation/], 'Pas encore de classement publié');

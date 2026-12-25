@@ -1,7 +1,7 @@
 // Actualités, calendrier, favoris, journal de bord, recherche et assistant.
 import { $, $$, html, jourAn, jourCourt, plage, versDate, jourRelatif, ilYa, vent, cardinal, contient, sansAccent, rebours, altitude, JOUR, dateHeure } from '../util.js';
 import { P, enregistrer } from '../reglages.js';
-import { icone, fleche, provenance, chargement, vide, panne, ligneActu, portrait, chargerPortraits, boutonFavori, message } from '../composants.js';
+import { icone, fleche, provenance, chargement, vide, panne, ligneActu, portrait, chargerPortraits, boutonFavori, message, telephone } from '../composants.js';
 import { catalogue, agenda, etatDe } from '../sources/catalogue.js';
 import { actus, categorie, CATEGORIES, filtrer } from '../sources/actus.js';
 import { chercherSites, sitesFavoris, typeSite } from '../sources/sites.js';
@@ -13,8 +13,8 @@ import { repondre, EXEMPLES } from '../assistant.js';
 const UNIV = [['', 'Tout'], ['voile', 'Voile'], ['parapente', 'Parapente'], ['cyclisme', 'Cyclisme']];
 
 export async function vueActus(zone) {
-  let u = '', t = '', q = '', n = 30;
-  zone.innerHTML = html`<header class="entete"><h1>Actualités</h1><p>Chaque titre renvoie vers le média qui l'a publié, avec sa date.</p></header><div class="filtres"><div class="onglets" role="group" aria-label="Univers">${UNIV.map(x => html`<button data-u="${x[0]}" aria-pressed="${x[0] === ''}">${x[1]}</button>`)}</div><label class="champ court"><span>Rubrique</span><select id="rub"><option value="">Toutes</option>${CATEGORIES.map(c => html`<option value="${c[0]}">${c[1]}</option>`)}</select></label><label class="champ court"><span>Mot-clé</span><input id="mot" type="search"></label></div><div id="l">${chargement()}</div>`;
+  let u = '', t = '', q = '', n = telephone() ? 15 : 30;
+  zone.innerHTML = html`<header class="entete"><h1>Actualités</h1><p>Chaque titre renvoie vers le média qui l'a publié, avec sa date.</p></header><div class="filtres"><div class="onglets" role="group" aria-label="Univers">${UNIV.map(x => html`<button data-u="${x[0]}" aria-pressed="${x[0] === ''}">${x[1]}</button>`)}</div><label class="champ court"><span>Rubrique</span><select id="rub"><option value="">Rubriques</option>${CATEGORIES.map(c => html`<option value="${c[0]}">${c[1]}</option>`)}</select></label><label class="champ court"><span>Mot-clé</span><input id="mot" type="search" placeholder="Mot-clé"></label></div><div id="l">${chargement()}</div>`;
   const a = await actus();
   const des = () => { const l = a.articles.filter(x => (!u || x.univers === u) && (!t || categorie(x) === t) && (!q || contient(`${x.titre} ${x.resume}`, [q]))); $('#l', zone).innerHTML = l.length ? html`<ul class="actus deux">${l.slice(0, n).map(x => ligneActu(x, !u))}</ul>${l.length > n ? html`<button class="bt discret" id="plus-actus">Afficher la suite</button>` : ''}${provenance({ nom: a.selection ? "flux des médias cités, copie livrée avec l'application" : 'flux des médias cités', date: a.genere })}` : vide('Rien ne correspond', a.articles.length ? 'Élargis les filtres.' : 'La collecte automatique déposera les actualités ici à son prochain passage.'); };
   zone.addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b) { u = b.dataset.u; $$('[data-u]', zone).forEach(x => x.setAttribute('aria-pressed', x === b)); des(); } if (e.target.closest('#plus-actus')) { n += 30; des(); } });

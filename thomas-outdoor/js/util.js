@@ -7,7 +7,7 @@ class Brut { constructor(s) { this.s = s; } toString() { return this.s; } }
 export const brut = s => new Brut(String(s));
 const enTexte = v => v instanceof Brut ? v.s : Array.isArray(v) ? v.map(enTexte).join('') : v === false || v == null ? '' : echap(v);
 /** Gabarit HTML : toute valeur insérée est échappée, sauf si elle vient elle-même de html`` ou brut(). */
-export const html = (t, ...vals) => new Brut(t.reduce((s, part, i) => s + part + (i < vals.length ? enTexte(vals[i]) : ''), ''));
+export const html = (t, ...vals) => new Brut(t.reduce((s, part, i) => s + part + (i < vals.length ? typeof vals[i] === 'boolean' && /aria-[a-z]+="$/.test(part) ? vals[i] : enTexte(vals[i]) : ''), ''));
 
 export const $ = (sel, racine = document) => racine.querySelector(sel);
 export const $$ = (sel, racine = document) => [...racine.querySelectorAll(sel)];

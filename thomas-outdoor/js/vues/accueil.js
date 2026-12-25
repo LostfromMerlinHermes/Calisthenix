@@ -21,10 +21,10 @@ export async function accueil(zone) {
         <div class="une-liste" role="tablist" aria-label="Choisir une course">${une.map((c, i) => html`<button role="tab" data-une="${i}"><b>${c.court}</b><span>${etatDe(c) === 'encours' ? 'En course' : jourRelatif(c.depart)}</span></button>`)}</div>
       </div>
     </section>
-    <section class="resume" aria-labelledby="t-resume"><h2 id="t-resume">À retenir aujourd'hui</h2><div class="trois"><article id="r-voile"></article><article id="r-parapente"></article><article id="r-velo"></article></div></section>
+    <section class="resume" aria-labelledby="t-resume"><h2 id="t-resume">Aujourd'hui</h2><div class="trois"><article id="r-voile"></article><article id="r-parapente"></article><article id="r-velo"></article></div></section>
     <section class="deux-tiers">
-      <div><header class="tete"><h2>Météo de tes sites</h2><a href="#/parapente/comparer">Comparer</a></header><div id="b-meteo">${chargement('Lecture des prévisions')}</div></div>
-      <div><header class="tete"><h2>Prochains rendez-vous</h2><a href="#/calendrier">Calendrier</a></header><ol class="agenda-court">${ag.filter(e => e.etat === 'avenir' && (e.majeur || e.manche)).slice(0, 7).map(e => html`<li><a href="${e.lien}"><time>${jourCourt(e.debut)}</time><span><b>${e.nom}</b>${e.detail ? html`<small>${e.detail}</small>` : ''}</span><em>${jourRelatif(e.debut)}</em></a></li>`)}</ol></div>
+      <div><header class="tete"><h2>Mes sites de vol</h2><a href="#/parapente/comparer">Comparer</a></header><div id="b-meteo">${chargement('Lecture des prévisions')}</div></div>
+      <div><header class="tete"><h2>À venir</h2><a href="#/calendrier">Calendrier</a></header><ol class="agenda-court">${ag.filter(e => e.etat === 'avenir' && (e.majeur || e.manche)).slice(0, 7).map(e => html`<li><a href="${e.lien}"><time>${jourCourt(e.debut)}</time><span><b>${e.nom}</b>${e.detail ? html`<small>${e.detail}</small>` : ''}</span><em>${jourRelatif(e.debut)}</em></a></li>`)}</ol></div>
     </section>
     <section><header class="tete"><h2>Mes favoris</h2><a href="#/favoris">Tout voir</a></header><div id="b-favoris"></div></section>
     <section><header class="tete"><h2>Actualités</h2><a href="#/actus">Toutes les actualités</a></header><div id="b-actus">${chargement('Lecture des actualités')}</div></section>`;
@@ -73,7 +73,7 @@ export async function accueil(zone) {
     })}</ul>${legendeNiveaux()}${provenance({ nom: 'Open-Meteo', url: 'https://open-meteo.com/', recu: ok[0].p.recu, perime: ok[0].p.perime, note: 'Prévision, pas une autorisation de voler' })}`;
     rp.innerHTML = html`${titre}<ul>${ok.slice(0, 3).map(({ s, p }) => {
       const j = [0, 1].map(d => cleJour(t + d * JOUR, p.fuseau)), c = j.map(x => creneaux(p.heures.filter(h => h.t > t - 36e5), s, P.criteres, p.fuseau, x)), i = c[0].length ? 0 : c[1].length ? 1 : -1;
-      return html`<li><a href="#/parapente/site/${s.i}">${s.n} : ${i < 0 ? "pas d'heure dans tes critères d'ici demain" : `dans tes critères ${i ? 'demain' : "aujourd'hui"} de ${heureMin(c[i][0].debut, p.fuseau)} à ${heureMin(c[i][0].fin, p.fuseau)}`}</a></li>`;
+      return html`<li><a href="#/parapente/site/${s.i}">${s.n} : ${i < 0 ? "aucun créneau d'ici demain" : `dans tes critères ${i ? 'demain' : "aujourd'hui"} de ${heureMin(c[i][0].debut, p.fuseau)} à ${heureMin(c[i][0].fin, p.fuseau)}`}</a></li>`;
     })}</ul>`;
   };
   meteo().catch(e => { $('#b-meteo', zone).innerHTML = panne('Prévisions', e); });

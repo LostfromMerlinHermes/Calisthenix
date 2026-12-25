@@ -1,0 +1,86 @@
+/* Téléphone. Texte courant dans la police du système, titres et chiffres en Archivo étroit.
+   Une page longue se lit par volets (voir volets() dans composants.js). */
+:root { --marge: 18px; }
+body { font-family: -apple-system, BlinkMacSystemFont, Roboto, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.45; }
+.tel-seul { display: revert; } .bur { display: none; }
+
+/* Titres : une seule voix forte par écran, le reste s'efface */
+h1, h2, h3, .gros, .c-quand b, .cal-n b, .chiffre dd, .uci em { font-family: Archivo, sans-serif; font-stretch: 80%; letter-spacing: 0; }
+h1 { font-size: 2.05rem; font-weight: 700; line-height: 1.04; }
+h2 { font-size: 1.3rem; font-weight: 650; margin-bottom: 8px; }
+h3 { font-size: 1.1rem; font-weight: 650; }
+.gros { font-size: 3.5rem; font-weight: 750; font-stretch: 78%; line-height: .94; } .gros small { font-weight: 600; font-size: .45em; }
+b, strong { font-weight: 600; }
+small { font-size: .82rem; }
+.entete > p { display: none; }
+.entete .type { font-size: .95rem; margin-top: 4px; }
+.page { padding-top: 18px; padding-bottom: 32px; position: relative; }
+.page > section, .page > div > section { margin-top: 28px; }
+.prov { font-size: .75rem; margin-top: 8px; }
+#pied { display: none; }
+.page-accueil { padding-top: 0; }
+p.tel-seul { margin-top: 16px; }
+.sous-nav { flex-wrap: nowrap; gap: 0 16px; font-size: .95rem; white-space: nowrap; }
+
+/* Volets */
+.volets { display: flex; position: sticky; top: calc(61px + env(safe-area-inset-top)); z-index: 30; margin: 12px calc(var(--marge) * -1) 0; padding: 0 8px; background: var(--fond); border-bottom: 1px solid var(--ligne); }
+.volets > * { flex: 1 1 auto; min-height: 46px; display: grid; place-items: center; padding: 0 6px; font-size: .95rem; color: var(--discret); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.volets [aria-pressed=true] { color: var(--encre); font-weight: 600; border-color: var(--ocean); }
+.page:has(> .volets) .sous-nav { display: none; }
+/* Le volet fermé garde sa largeur : cartes et graphiques s'y dessinent à la bonne taille. */
+[data-actif="1"] [data-v]:not([data-v~="1"]), [data-actif="2"] [data-v]:not([data-v~="2"]), [data-actif="3"] [data-v]:not([data-v~="3"]), [data-actif="4"] [data-v]:not([data-v~="4"]) { position: absolute; left: var(--marge); right: var(--marge); height: 0; margin: 0; padding: 0; overflow: hidden; visibility: hidden; }
+.volets + section, .volets + form + section { margin-top: 20px; }
+.etat-course + .volets { margin-top: 0; }
+
+/* Accueil */
+#globe { width: 112vw; margin: 18px -6vw -52vw !important; }
+.hero { padding-bottom: 14px; } .hero h1 { font-size: 1.15rem; font-weight: 600; font-stretch: 80%; }
+.sous { font-size: 1rem; margin-top: 10px; } .hero-act { margin-top: 14px; } #une { padding-bottom: 14px; }
+.une-liste button { padding: 7px 12px 8px; } .une-liste button b { font-size: .95rem; } .une-liste button span { font-size: .8rem; }
+.resume article, .resume article:first-child { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--ligne); }
+.resume article:first-child { border-top: 0; padding-top: 2px; }
+.resume h3 { margin: 0; font-size: 0; gap: 0; } .resume small { margin-top: 1px; }
+.resume li:nth-child(n+2), #r-voile li:first-child:not(:only-child) { display: none; } #r-voile li:nth-child(2) { display: block; margin: 0; }
+.agenda-court li:nth-child(n+4), .page-accueil .actu:nth-child(n+4), .page-accueil .puces, .page-accueil .legende { display: none; }
+.agenda-court time { font-size: .8rem; } .agenda-court small { display: none; } .agenda-court a { padding: 9px 0; } .agenda-court em { font-weight: 400; }
+
+.en-mer .bt { margin-top: 12px; }
+
+/* Listes */
+.courses li > a { grid-template-columns: 64px minmax(0, 1fr); gap: 0 12px; padding: 11px 0; } .courses.serre li > a { grid-template-columns: 64px minmax(0, 1fr); }
+.c-quand { font-size: .8rem; line-height: 1.2; } .c-quand b { font-size: 1.45rem; } .c-quand b.vif, .c-quand b.mot { font-size: 1rem; line-height: 1.15; }
+.c-nom b { font-size: 1.02rem; font-weight: 600; } .c-det { font-size: .86rem !important; } .courses li > a:has(.c-quand) small { display: none; }
+.calendrier a { grid-template-columns: 64px minmax(0, 1fr) 22px; padding: 10px 0; gap: 0 12px; } .calendrier small { display: none; } .cal-n b { font-size: 1.3rem; } .mois h2 { margin-top: 24px; }
+.actu a { padding: 12px 0; gap: 3px; } .actu-t { font-size: 1rem; font-weight: 500; line-height: 1.34; } .actu-r { display: none; } .actu-s { font-size: .8rem; }
+.page:not(.page-actus) .onglets[aria-label=Filtrer] { display: none; }
+.page-actus .champ > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .page-actus .filtres { gap: 10px; margin-top: 14px; }
+.podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .podium .portrait { --t: 54px !important; } .podium b { font-size: .92rem; }
+.fiche { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; } .fiche #photo { grid-column: auto; } .fiche .portrait { --t: 76px !important; } .fiche img.photo { width: 92px; border-radius: 10px; } .fiche h1 { font-size: 1.7rem; } .fiche .credit { font-size: .66rem; display: block; max-width: 92px; line-height: 1.2; }
+
+/* Courses et sites de vol */
+.etat-course { padding-block: 16px; margin-top: 14px; gap: 14px; } .etat-course p:not(.gros) { margin-top: 5px; font-size: .95rem; }
+.chapeau { font-size: 1.05rem; line-height: 1.45; margin-top: 18px; }
+.chiffres { gap: 14px 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .chiffre dt { font-size: .84rem; } .chiffre dd { font-size: 1.5rem; } .chiffre p { font-size: .8rem; }
+.rappel:not(.clos) { background: none; padding: 0; margin-top: 16px; gap: 9px; font-size: .82rem; line-height: 1.4; color: var(--discret); } .rappel:not(.clos) b { color: var(--encre); }
+.facteurs li { padding: 6px 0; font-size: .95rem; } .lecture-h { margin-top: 18px; gap: 18px; }
+#bal td { white-space: nowrap; vertical-align: top; } #bal td:first-child { white-space: normal; } #bal th, #bal td { padding-right: 10px; } #bal small { display: block; }
+.carte { height: 320px; } .carte.haute { height: 54vh; }
+
+/* Tout tient dans la largeur : rien d'important ne demande de glisser de côté */
+.onglets { flex-wrap: wrap; overflow: visible; }
+.jours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .jours button { padding: 7px 13px 8px; line-height: 1.3; }
+.heures { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; } .heures .nuit[aria-pressed=false] { display: none; }
+.gens:not(.large, .grille) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; overflow: visible; margin-inline: 0; padding-inline: 0; } .gens:not(.large, .grille) a { width: auto; } .page-accueil .gens li:nth-child(n+7) { display: none; }
+table { font-size: .9rem; } th { font-size: .78rem; } td, th { padding-right: 8px; }
+.hph:not(.complet) :is(td, th):nth-child(2), .hph:not(.complet) :is(td, th):nth-child(n+8) { display: none; }
+/* Étapes et comparaison : une fiche par ligne plutôt qu'un tableau trop large */
+.etapes thead, .compare thead { display: none; } .etapes tbody, .compare tbody { display: block; } .etapes td, .compare td { border: 0; padding: 0; white-space: normal; }
+.etapes tr { display: grid; grid-template-columns: 24px 84px 56px minmax(0, 1fr) auto; gap: 1px 8px; padding: 9px 0; border-bottom: 1px solid var(--ligne); color: var(--discret); font-size: .92em; }
+.etapes td:first-child { grid-row: span 2; padding: 0; color: var(--encre); } .etapes td:nth-child(3) { grid-area: 1 / 2 / 2 / -1; color: var(--encre); font-size: 1.1em; } .etapes .prf { font-weight: 400; }
+.compare tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px 18px; padding: 14px 36px 14px 0; position: relative; border-bottom: 1px solid var(--ligne); }
+.compare .fixe, .compare td:nth-child(2) { grid-column: 1 / -1; max-width: none; position: static; } .compare .bandeau { width: 100%; } .compare td:last-child { position: absolute; top: 8px; right: -10px; }
+.compare td:not([colspan]):is(:nth-child(3), :nth-child(4), :nth-child(5), :nth-child(6), :nth-child(7), :nth-child(8))::before { display: block; font-size: .78rem; color: var(--discret); }
+.compare td:nth-child(3):not(:last-child)::before { content: 'Dans tes critères'; } .compare td:nth-child(4)::before { content: 'Vent'; } .compare td:nth-child(5)::before { content: 'Rafales max.'; } .compare td:nth-child(6)::before { content: 'Plafond thermique'; } .compare td:nth-child(7)::before { content: 'Base des nuages'; } .compare td:nth-child(8)::before { content: 'Pluie'; }
+.rang { font-size: .84rem; } .rang small { max-width: 104px; overflow: hidden; text-overflow: ellipsis; } .rang td, .rang th { padding-right: 7px; }
+html { scroll-padding-top: calc(122px + env(safe-area-inset-top)); scroll-padding-bottom: 80px; }
+@media (max-width: 385px) { .sous-nav { flex-wrap: wrap; gap: 0 14px; } .volets { padding: 0 4px; } .volets > * { font-size: .88rem; padding: 0 4px; } }

@@ -90,6 +90,18 @@ export function lecteurWiki(zone, editions, motifs, titreVide) {
   return dessiner();
 }
 
+/* ---------- Volets : sur téléphone, une page longue se lit en onglets ---------- */
+/** l : [[numéro ou adresse, nom]]. Les blocs portent data-v="numéro". Sur grand écran, la barre disparaît et tout est visible. */
+export const volets = (zone, l) => { const a = zone.dataset.actif ||= '1'; return html`<nav class="volets" aria-label="Rubriques de la page">${l.filter(Boolean).map(([k, n]) => String(k)[0] === '#' ? html`<a href="${k}">${n}</a>` : html`<button type="button" data-volet="${k}" aria-pressed="${a === String(k)}">${n}</button>`)}</nav>`; };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-volet]'); if (!b) return;
+  const n = b.parentNode, page = n.closest('.page'); page.dataset.actif = b.dataset.volet;
+  n.querySelectorAll('[data-volet]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const haut = n.previousElementSibling.getBoundingClientRect().bottom + scrollY - $('#haut').offsetHeight;
+  if (scrollY > haut) scrollTo(0, haut);
+});
+export const telephone = () => matchMedia('(max-width: 720px)').matches;
+
 export const interrupteur = (id, texte, actif, aide) => html`<label class="inter"><input type="checkbox" id="${id}" ${actif ? 'checked' : ''}><i></i><span>${texte}${aide ? html`<small>${aide}</small>` : ''}</span></label>`;
 export const passionne = () => P.passionne;
 export const chiffre = (valeur, unite, nom, aide) => html`<div class="chiffre"><dt>${nom}</dt><dd>${valeur}${unite ? html` <small>${unite}</small>` : ''}</dd>${aide ? html`<p>${aide}</p>` : ''}</div>`;

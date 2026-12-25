@@ -245,6 +245,7 @@ details { border-bottom: 1px solid var(--ligne); } summary { cursor: pointer; pa
 .carte + h3 { margin-top: 28px; } .inters { margin: 8px 0 18px; } .etat-src { margin: 14px 0; } .etat-src li { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 8px 0; border-bottom: 1px solid var(--ligne); align-items: center; } .etat-src b { font-weight: 550; flex: 1; min-width: 200px; } .etat-src span { color: var(--discret); font-size: .92rem; }
 
 /* ---------- Tablette et téléphone ---------- */
+.volets, .tel-seul { display: none; }
 @media (max-width: 1080px) {
   :root { --rail: 84px; } #nav { padding-inline: 8px; } .marque { padding: 0 0 20px; justify-items: center; } .marque b { font-size: .86rem; letter-spacing: 0; } .marque span { font-size: .72rem; }
   .menu a { flex-direction: column; justify-content: center; gap: 3px; font-size: .74rem; padding: 8px 2px; min-height: 58px; text-align: center; line-height: 1.15; }

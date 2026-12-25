@@ -1,7 +1,7 @@
 // Module voile : courses, suivi, positions réelles, skippers.
 import { $, $$, html, brut, rebours, jourAn, jourCourt, heureMin, dateHeure, aHeure, versDate, jourRelatif, ilYa, milles, nombre, vent, cardinal, position, slug, lienSur, sansAccent, JOUR } from '../util.js';
 import { P, enregistrer, noterSuivi } from '../reglages.js';
-import { icone, fleche, boutonFavori, provenance, chargement, vide, panne, lienSortant, ligneActu, portrait, chargerPortraits, lecteurWiki, message, chiffre } from '../composants.js';
+import { icone, fleche, boutonFavori, provenance, chargement, vide, panne, lienSortant, ligneActu, portrait, chargerPortraits, lecteurWiki, message, chiffre, volets, telephone } from '../composants.js';
 import { catalogue, etatDe, parDate, positions } from '../sources/catalogue.js';
 import { actus, filtrer, categorie, CATEGORIES } from '../sources/actus.js';
 import { mer } from '../sources/meteo.js';
@@ -16,9 +16,9 @@ export async function voile(zone, [sous, id]) {
   if (sous === 'skippers') return vueSkippers(zone);
   const cat = await catalogue(), g = e => cat.courses.filter(c => etatDe(c) === e).sort(parDate);
   const live = g('encours'), av = g('avenir'), fin = [...g('termine').reverse(), ...cat.courses.filter(c => etatDe(c) === 'record')];
-  const ligne = c => { const e = etatDe(c), r = c.releves?.at(-1), rb = c.depart && rebours(c.depart); return html`<li><a href="#/voile/course/${c.id}"><span class="c-quand">${e === 'avenir' ? html`<b>${rb.gros}</b> ${rb.unite}` : e === 'encours' ? html`<b class="vif">En course</b>` : e === 'record' ? html`<b>Record</b>` : html`<b>Terminée</b>`}</span><span class="c-nom"><b>${c.nom}</b><small>${c.type}</small></span><span class="c-det">${e === 'encours' && r ? html`${r.leader} en tête<small>relevé du ${jourCourt(r.date)}</small>` : html`${c.depart ? `${c.departAConfirmer ? 'vers le ' : ''}${jourAn(c.depart)}` : 'Sans date'}<small>${c.arrivee && c.arrivee !== c.lieu ? `${c.lieu} vers ${c.arrivee}` : c.lieu || ''}</small>`}</span></a>${boutonFavori('course', c.id, c.nom)}</li>`; };
+  const ligne = c => { const e = etatDe(c), r = c.releves?.at(-1), rb = c.depart && rebours(c.depart); return html`<li><a href="#/voile/course/${c.id}"><span class="c-quand">${e === 'avenir' ? html`<b>${rb.gros}</b> ${rb.unite}` : e === 'encours' ? html`<b class="vif">En course</b>` : e === 'record' ? html`<b class="mot">Record</b>` : html`<b class="mot">Finie</b>`}</span><span class="c-nom"><b>${c.nom}</b><small>${c.type}</small></span><span class="c-det">${e === 'encours' && r ? html`${r.leader} en tête<small>relevé du ${jourCourt(r.date)}</small>` : html`${c.depart ? `${c.departAConfirmer ? 'vers le ' : ''}${jourAn(c.depart)}` : 'Sans date'}<small>${c.arrivee && c.arrivee !== c.lieu ? `${c.lieu} vers ${c.arrivee}` : c.lieu || ''}</small>`}</span></a>${boutonFavori('course', c.id, c.nom)}</li>`; };
   zone.innerHTML = html`
-    <header class="entete"><h1>Voile</h1><p>Les grandes courses, du départ à l'arrivée, avec le suivi officiel de chacune.</p><nav class="sous-nav"><a href="#/voile" aria-current="page">Courses</a><a href="#/voile/skippers">Skippers</a><button class="lien" id="ajout">${icone('plus', 18)} Ajouter une course</button></nav></header>
+    <header class="entete"><h1>Voile</h1><p>Les grandes courses, du départ à l'arrivée, avec le suivi officiel de chacune.</p><nav class="sous-nav"><a href="#/voile" aria-current="page">Courses</a><a href="#/voile/skippers">Skippers</a><button class="lien" id="ajout">${icone('plus', 18)} Ajouter une course</button></nav></header>${volets(zone, [[1, 'Courses'], [2, 'Terminées'], [3, 'Actus'], ['#/voile/skippers', 'Skippers']])}
     <form id="f-course" class="formulaire" hidden><h2>Ajouter une course</h2><div class="champs">
       <label class="champ"><span>Nom de la course</span><input name="nom" required maxlength="80"></label>
       <label class="champ"><span>Date de départ</span><input name="depart" type="date"></label>
@@ -27,24 +27,25 @@ export async function voile(zone, [sous, id]) {
       <label class="champ"><span>Port d'arrivée</span><input name="arrivee" maxlength="60"></label>
       <label class="champ"><span>Adresse du suivi officiel</span><input name="suivi" type="url" placeholder="https://"></label></div>
       <p class="form-act"><button class="bt">Enregistrer la course</button><button type="button" class="bt discret" id="annuler">Annuler</button></p></form>
-    ${live.length ? html`<section><h2>En course maintenant</h2><ul class="courses">${live.map(ligne)}</ul></section>` : ''}
-    <section><h2>À venir</h2><ul class="courses">${av.map(ligne)}</ul></section>
-    <section><h2>Terminées et records</h2><ul class="courses">${fin.map(ligne)}</ul></section>
-    <section><header class="tete"><h2>Actualités et analyses</h2></header><div id="v-actus">${chargement()}</div></section>`;
+    ${live.length ? html`<section data-v="1"><h2>En course</h2><ul class="courses">${live.map(ligne)}</ul></section>` : ''}
+    <section data-v="1"><h2>À venir</h2><ul class="courses">${av.map(ligne)}</ul><p class="tel-seul"><button class="bt discret" data-ajout-tel>${icone('plus', 18)} Ajouter une course</button></p></section>
+    <section data-v="2"><h2>Terminées et records</h2><ul class="courses">${fin.map(ligne)}</ul></section>
+    <section data-v="3"><header class="tete"><h2>Actualités</h2></header><div id="v-actus">${chargement()}</div></section>`;
   const f = $('#f-course', zone), montrer = v => { f.hidden = !v; if (v) f.nom.focus(); };
+  $('[data-ajout-tel]', zone).onclick = () => montrer(true);
   $('#ajout', zone).onclick = () => montrer(f.hidden); $('#annuler', zone).onclick = () => montrer(false);
   f.onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(f)), c = { id: `perso-${slug(d.nom)}`, perso: true, nom: d.nom.trim(), court: d.nom.trim(), type: 'Course ajoutée par toi', depart: d.depart || null, finEstimee: d.fin || undefined, lieu: d.lieu, arrivee: d.arrivee, suivi: lienSur(d.suivi) && d.suivi ? d.suivi : '', site: d.suivi, libelleSuivi: 'Suivi officiel', motsCles: [d.nom.trim()], resume: '' }; enregistrer(p => { p.perso.courses = [...p.perso.courses.filter(x => x.id !== c.id), c]; if (!p.favoris.course.includes(c.id)) p.favoris.course.push(c.id); }); message('Course ajoutée'); location.hash = `#/voile/course/${c.id}`; };
   blocActus($('#v-actus', zone), a => a.univers === 'voile');
 }
 
 /** Liste d'actualités avec filtre par rubrique. */
-export async function blocActus(zone, garde, { n = 12, videTitre = 'Aucune actualité récente', filtres = true } = {}) {
+export async function blocActus(zone, garde, { n = telephone() ? 7 : 12, videTitre = 'Aucune actualité récente', filtres = true } = {}) {
   let type = '';
   try {
     const { articles, genere, selection } = await actus(), tous = articles.filter(garde);
     const dessiner = () => {
       const l = tous.filter(a => !type || categorie(a) === type).slice(0, n), dispo = CATEGORIES.filter(c => tous.some(a => categorie(a) === c[0]));
-      zone.innerHTML = tous.length ? html`${filtres && dispo.length > 1 ? html`<div class="onglets" role="group" aria-label="Filtrer">${[['', 'Tout'], ...dispo].map(c => html`<button data-type="${c[0]}" aria-pressed="${type === c[0]}">${c[1]}</button>`)}</div>` : ''}<ul class="actus deux">${l.map(a => ligneActu(a))}</ul>${provenance({ nom: selection ? "flux des médias cités, copie livrée avec l'application" : 'flux des médias cités', date: genere })}` : vide(videTitre, 'Les prochaines apparaîtront ici dès leur publication dans les médias suivis.');
+      zone.innerHTML = tous.length ? html`${filtres && dispo.length > 1 ? html`<div class="onglets" role="group" aria-label="Filtrer">${[['', 'Tout'], ...dispo].map(c => html`<button data-type="${c[0]}" aria-pressed="${type === c[0]}">${c[1]}</button>`)}</div>` : ''}<ul class="actus deux">${l.map(a => ligneActu(a))}</ul><p class="tel-seul"><a href="#/actus">Toutes les actualités</a></p>${provenance({ nom: selection ? "flux des médias cités, copie livrée avec l'application" : 'flux des médias cités', date: genere })}` : vide(videTitre, 'Les prochaines apparaîtront ici dès leur publication dans les médias suivis.');
     };
     zone.addEventListener('click', e => { const b = e.target.closest('[data-type]'); if (b) { type = b.dataset.type; dessiner(); } });
     dessiner();
@@ -64,20 +65,21 @@ async function vueCourse(zone, id) {
       <div>${e === 'avenir' ? html`<p class="gros">${rb.gros} <small>${rb.unite}</small></p><p>Départ ${c.departAConfirmer ? 'probable ' : ''}${aHeure(c.depart) ? `le ${jourAn(c.depart)} à ${heureMin(c.depart)}, heure de cet appareil` : `le ${jourAn(c.depart)}`}</p>` : e === 'encours' ? html`<p class="gros">${jours < 1 ? 'Jour 1' : `Jour ${jours + 1}`}</p><p>En course depuis le ${jourAn(c.depart)}</p>` : e === 'record' ? html`<p class="gros">Record</p><p>Sans date fixe : les équipages partent quand la météo le permet</p>` : html`<p class="gros">Terminée</p><p>Partie le ${jourAn(c.depart)}</p>`}</div>
       <div class="etat-act">${c.suivi ? lienSortant(c.suivi, c.libelleSuivi || 'Suivi officiel', 'bt clair') : ''}${e === 'avenir' ? html`<button class="bt contour" id="agenda">${icone('calendrier', 18)} Ajouter à mon agenda</button>` : ''}</div>
     </div>
-    ${c.resume ? html`<p class="chapeau">${c.resume}</p>` : ''}
-    ${r ? html`<section><h2>Dernier relevé vérifié</h2><p class="date-releve">${jourAn(r.date)}, ${ilYa(r.date)}. Ce n'est pas une position en direct.</p>
+    ${volets(zone, [[1, 'Résumé'], (c.route || c.relecture || (e !== 'termine' && c.etapes?.length)) && [2, c.relecture ? 'Relecture' : 'Carte'], (c.engages || c.resultats || c.wiki) && [3, 'Classement'], [4, 'Actus']])}
+    ${c.resume ? html`<p class="chapeau" data-v="1">${c.resume}</p>` : ''}
+    ${r ? html`<section data-v="1"><h2>Dernier relevé</h2><p class="date-releve">${jourAn(r.date)}, ${ilYa(r.date)}. Ce n'est pas une position en direct.</p>
       <dl class="chiffres">${chiffre(r.leader, '', 'En tête', r.bateau)}${chiffre(milles(r.restant, P.unites.mer), '', "Reste jusqu'à l'arrivée")}${chiffre(milles(r.parcouru, P.unites.mer), '', 'Déjà parcourus')}${r.ecart ? chiffre(milles(r.ecart, P.unites.mer), '', `Avance sur ${r.second}`) : ''}</dl>
       <div class="jauge" role="img" aria-label="${Math.round(r.parcouru / (r.parcouru + r.restant) * 100)} % du parcours"><i style="width:${r.parcouru / (r.parcouru + r.restant) * 100}%"></i></div>
       <p>${r.texte}</p>${provenance({ nom: r.source, url: r.url, date: r.date, verbe: 'relevé', note: r.source2 })}</section>` : ''}
-    <section id="s-carte"><h2>Carte</h2><div id="carte" class="carte"></div><div id="sous-carte"></div></section>
-    ${e !== 'termine' && c.etapes?.length ? html`<section><h2>État de la mer en ce moment</h2><div id="mer">${chargement('Lecture du vent et des vagues')}</div></section>` : ''}
-    ${c.manches ? html`<section><h2>Programme</h2><ol class="manches">${c.manches.map(m => html`<li class="${versDate(m[0]) < Date.now() ? 'passe' : ''}"><time>${jourAn(m[0])}</time><b>${/Cup|Coupe|Match/.test(m[1]) ? `${m[1]}, ${m[2]}` : `${m[1]} vers ${m[2]}`}</b>${m[3] ? html`<span>${m[3]}</span>` : ''}</li>`)}</ol></section>` : ''}
-    ${c.engages ? html`<section><h2>Engagés</h2>${c.noteEngages ? html`<p>${c.noteEngages}</p>` : ''}<ul class="gens large">${c.engages.map(x => html`<li>${x.skipper ? html`<a href="#/voile/skipper/${x.skipper}">` : brut('<div>')}${portrait(x.nom, null, 56)}<b>${x.nom}</b><small>${[x.bateau, x.pays].filter(Boolean).join(', ')}</small>${x.skipper ? brut('</a>') : brut('</div>')}</li>`)}</ul></section>` : ''}
-    ${c.resultats ? html`<section><h2>${c.resultats.titre}</h2><div class="defile"><table><thead><tr><th>${/^\d/.test(c.resultats.lignes[0][0]) ? 'Rang' : 'Classe'}</th><th>Skipper</th><th>Bateau</th><th>Temps ou écart</th></tr></thead><tbody>${c.resultats.lignes.map(l => html`<tr>${l.map((x, i) => html`<td>${i === 1 ? html`<b>${x}</b>` : x}</td>`)}</tr>`)}</tbody></table></div>${provenance({ nom: c.resultats.source.n, url: c.resultats.source.u, note: c.resultats.note })}</section>` : ''}
-    ${c.faits ? html`<section><h2>À savoir</h2><ul class="faits">${c.faits.map(f => html`<li>${f.t} <a href="${f.u}" target="_blank" rel="noopener">${f.s}</a></li>`)}</ul></section>` : ''}
-    ${c.wiki ? html`<section><h2>Classements et engagés, en détail</h2><div id="wiki"></div></section>` : ''}
-    <section><h2>Actualités de la course</h2><div id="c-actus">${chargement()}</div></section>
-    <p class="pied-fiche">${c.site ? lienSortant(c.site, 'Site officiel', 'bt discret') : ''}${c.source ? html`<span>Dates et parcours : <a href="${c.source.u}" target="_blank" rel="noopener">${c.source.n}</a>, vérifiés le ${jourAn(cat.verifie)}.</span>` : ''}${c.perso ? html`<button class="bt discret" id="suppr">Supprimer cette course</button>` : ''}</p>`;
+    <section id="s-carte" data-v="2"><h2>Carte</h2><div id="carte" class="carte"></div><div id="sous-carte"></div></section>
+    ${e !== 'termine' && c.etapes?.length ? html`<section data-v="2"><h2>État de la mer</h2><div id="mer">${chargement('Lecture du vent et des vagues')}</div></section>` : ''}
+    ${c.manches ? html`<section data-v="1"><h2>Programme</h2><ol class="manches">${c.manches.map(m => html`<li class="${versDate(m[0]) < Date.now() ? 'passe' : ''}"><time>${jourAn(m[0])}</time><b>${/Cup|Coupe|Match/.test(m[1]) ? `${m[1]}, ${m[2]}` : `${m[1]} vers ${m[2]}`}</b>${m[3] ? html`<span>${m[3]}</span>` : ''}</li>`)}</ol></section>` : ''}
+    ${c.engages ? html`<section data-v="3"><h2>Engagés</h2>${c.noteEngages ? html`<p>${c.noteEngages}</p>` : ''}<ul class="gens large">${c.engages.map(x => html`<li>${x.skipper ? html`<a href="#/voile/skipper/${x.skipper}">` : brut('<div>')}${portrait(x.nom, null, 56)}<b>${x.nom}</b><small>${[x.bateau, x.pays].filter(Boolean).join(', ')}</small>${x.skipper ? brut('</a>') : brut('</div>')}</li>`)}</ul></section>` : ''}
+    ${c.resultats ? html`<section data-v="3"><h2>${c.resultats.titre}</h2><div class="defile"><table><thead><tr><th>${/^\d/.test(c.resultats.lignes[0][0]) ? 'Rang' : 'Classe'}</th><th>Skipper</th><th>Bateau</th><th>Temps ou écart</th></tr></thead><tbody>${c.resultats.lignes.map(l => html`<tr>${l.map((x, i) => html`<td>${i === 1 ? html`<b>${x}</b>` : x}</td>`)}</tr>`)}</tbody></table></div>${provenance({ nom: c.resultats.source.n, url: c.resultats.source.u, note: c.resultats.note })}</section>` : ''}
+    ${c.faits ? html`<section data-v="1"><h2>À savoir</h2><ul class="faits">${c.faits.map(f => html`<li>${f.t} <a href="${f.u}" target="_blank" rel="noopener">${f.s}</a></li>`)}</ul></section>` : ''}
+    ${c.wiki ? html`<section data-v="3"><h2>Classement détaillé</h2><div id="wiki"></div></section>` : ''}
+    <section data-v="4"><h2>Actualités</h2><div id="c-actus">${chargement()}</div></section>
+    <p class="pied-fiche" data-v="1">${c.site ? lienSortant(c.site, 'Site officiel', 'bt discret') : ''}${c.source ? html`<span>Dates et parcours : <a href="${c.source.u}" target="_blank" rel="noopener">${c.source.n}</a>, vérifiés le ${jourAn(cat.verifie)}.</span>` : ''}${c.perso ? html`<button class="bt discret" id="suppr">Supprimer cette course</button>` : ''}</p>`;
   $('#agenda', zone)?.addEventListener('click', () => { telechargerAgenda([{ id: c.id, nom: c.nom, debut: c.depart, fin: c.depart, detail: `${c.lieu || ''}${c.arrivee ? ' vers ' + c.arrivee : ''}. Suivi : ${c.suivi || ''}`, aConfirmer: c.departAConfirmer }], c.id); message('Rappel prêt : ouvre le fichier pour l\'ajouter'); });
   $('#suppr', zone)?.addEventListener('click', () => { enregistrer(p => { p.perso.courses = p.perso.courses.filter(x => x.id !== c.id); p.favoris.course = p.favoris.course.filter(x => x !== c.id); }); location.hash = '#/voile'; });
   if (c.engages) chargerPortraits(zone, c.engages.filter(x => x.skipper).map(x => cat.skippers.find(s => s.id === x.skipper)).filter(Boolean));
@@ -173,11 +175,12 @@ export async function fichePersonne(zone, g, { type, retour, infos = [], motifs,
   noterSuivi(type, g.id, g.nom);
   zone.innerHTML = html`<a class="retour" href="${retour[0]}">${icone('retour', 18)} ${retour[1]}</a>
     <header class="fiche"><div id="photo">${portrait(g.nom, null, 168)}</div><div><h1>${g.nom}</h1><p id="desc" class="type"></p><dl class="identite" id="ident">${infos.map(x => html`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`)}</dl></div>${boutonFavori(type, g.id, g.nom)}</header>
-    ${g.faits?.length ? html`<section><h2>L'essentiel</h2><ul class="faits">${g.faits.map(f => html`<li>${f.t} <a href="${f.u}" target="_blank" rel="noopener">${f.s}</a></li>`)}</ul></section>` : ''}
-    ${avant}
-    <section><h2>Biographie</h2><div id="bio">${chargement()}</div></section>
-    <section><h2>Palmarès et résultats</h2><div id="palm">${chargement()}</div></section>
-    <section><h2>Actualités et déclarations</h2><div id="p-actus">${chargement()}</div></section>`;
+    ${volets(zone, [[1, 'Profil'], [2, 'Palmarès'], [3, 'Actus']])}
+    ${g.faits?.length ? html`<section data-v="1"><h2>L'essentiel</h2><ul class="faits">${g.faits.map(f => html`<li>${f.t} <a href="${f.u}" target="_blank" rel="noopener">${f.s}</a></li>`)}</ul></section>` : ''}
+    <div data-v="1">${avant}</div>
+    <section data-v="1"><h2>Biographie</h2><div id="bio">${chargement()}</div></section>
+    <section data-v="2"><h2>Palmarès</h2><div id="palm">${chargement()}</div></section>
+    <section data-v="3"><h2>Actualités</h2><div id="p-actus">${chargement()}</div></section>`;
   blocActus($('#p-actus', zone), a => filtrer([a], [g.nom]).length, { videTitre: `Rien de récent sur ${g.nom}` });
   if (!g.wiki) { $('#bio', zone).innerHTML = vide('Pas de biographie disponible'); $('#palm', zone).innerHTML = vide('Pas de palmarès disponible'); return; }
   try {

@@ -72,7 +72,7 @@ async function afficher(garder) {
   cadre(route);
   const ancien = zone.firstElementChild;
   if (!garder) zone.innerHTML = '';
-  const page = document.createElement('div'); page.className = `page page-${route || 'accueil'}`;
+  const page = document.createElement('div'); page.className = `page page-${route || 'accueil'}`; if (garder && ancien?.dataset.actif) page.dataset.actif = ancien.dataset.actif;
   try {
     const vue = await VUES[route]();
     if (moi !== tour) return;
